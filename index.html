@@ -74,192 +74,86 @@
         </div>
       </div>
     </section>
-    <!-- WIDGET 1: INTERACTIVE PROJECT ESTIMATOR -->
-    <section id="estimator">
-      <h2>Interactive Project Estimator</h2>
-      <p class="section-desc">Planning a freelance or commercial project? Configure your scope below to get an instant time and budget estimate.</p>
-      
-      <div class="estimator-box">
-        <div class="est-grid">
-          <div>
-            <p class="est-label">1. Project Type</p>
-            <div class="est-options" id="estType">
-              <button type="button" class="est-opt selected" data-price="750" data-days="4" data-label="Landing Page / Portfolio"><span>Landing Page / Site</span><span>€750</span></button>
-              <button type="button" class="est-opt" data-price="2200" data-days="10" data-label="Full-Stack Web App"><span>Full-Stack Web App</span><span>€2200</span></button>
-              <button type="button" class="est-opt" data-price="650" data-days="3" data-label="Python Automation / Scraper"><span>Python Automation</span><span>€650</span></button>
-              <button type="button" class="est-opt" data-price="1650" data-days="8" data-label="AI / Data Pipeline"><span>AI / Data Solution</span><span>€1650</span></button>
-            </div>
-          </div>
+    <!-- INTERACTIVE DEMOS HUB (ORDERED LIST) -->
+    <section id="demos">
+      <h2>Interactive Demos & Tools</h2>
+      <p class="section-desc">Select a demonstration from the list below to test live tools and hardware/software simulations.</p>
 
-          <div>
-            <p class="est-label">2. Complexity & Integrations</p>
-            <div class="est-options" id="estScale">
-              <button type="button" class="est-opt selected" data-mult="1" data-days="0" data-label="Standard (MVP)"><span>Standard (Core Features)</span><span>1.0x</span></button>
-              <button type="button" class="est-opt" data-mult="1.4" data-days="4" data-label="Custom APIs & Database"><span>Custom APIs & Database</span><span>1.4x</span></button>
-              <button type="button" class="est-opt" data-mult="1.8" data-days="8" data-label="Advanced / Multi-System"><span>Advanced / Full System</span><span>1.8x</span></button>
-            </div>
-          </div>
+      <!-- Ordered List Menu -->
+      <ol class="demo-menu">
+        <li>
+          <button type="button" class="demo-tab active" data-target="panel-estimator">
+            <span class="demo-num">1</span> Project Scope & Budget Estimator
+          </button>
+        </li>
+        <li>
+          <button type="button" class="demo-tab" data-target="panel-defuse">
+            <span class="demo-num">2</span> Operation_Defuse (Arduino Circuit)
+          </button>
+        </li>
+        <li>
+          <button type="button" class="demo-tab" data-target="panel-qx">
+            <span class="demo-num">3</span> QuickExchange (Live Currency API)
+          </button>
+        </li>
+      </ol>
 
-          <div>
-            <p class="est-label">3. Delivery Timeline</p>
-            <div class="est-options" id="estSpeed">
-              <button type="button" class="est-opt selected" data-mult="1" data-days="0" data-label="Flexible Timeline"><span>Standard Pace</span><span>Normal</span></button>
-              <button type="button" class="est-opt" data-mult="1.35" data-days="-2" data-label="Priority / Fast-Track"><span>Priority / Fast-Track</span><span>+35%</span></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="est-summary">
-          <div>
-            <div class="est-meta">Estimated Investment & Delivery</div>
-            <div class="est-price" id="estTotal">€750 <span>• ~4 days</span></div>
-          </div>
-          <button type="button" class="btn btn-primary" id="applyEstimateBtn">Use This Estimate in Contact Form ↓</button>
-        </div>
+      <!-- DEMO 1: PROJECT ESTIMATOR -->
+      <div class="demo-panel active" id="panel-estimator">
+        <!-- Cola aqui dentro a tua <div class="estimator-box">...</div> que já tens -->
       </div>
-    </section>
-    
-    <!-- WIDGET 2: OPERATION_DEFUSE REALISTIC CIRCUIT -->
-    <section id="defuse-sim">
-      <h2>Hardware Simulation: Operation_Defuse</h2>
-      <p class="section-desc">Interactive replica of my Arduino UNO circuit: 5 LED countdown indicators (Pins 8–12), LDR light-sensor anti-tamper (A0), and 5-channel DIP switch defusal module (Pins 2–6).</p>
-      
-      <div class="defuse-box">
-        <div class="defuse-header">
-          <div>
-            <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);">Arduino UNO R3 • Tinkercad Circuit Replica</span>
-            <h3 style="font-size: 1.15rem;">Operation_Defuse Hardware Bench</h3>
+
+      <!-- DEMO 2: OPERATION_DEFUSE -->
+      <div class="demo-panel" id="panel-defuse">
+        <!-- Cola aqui dentro a tua <div class="defuse-box">...</div> com o SVG do Arduino que já tens -->
+      </div>
+
+      <!-- DEMO 3: QUICKEXCHANGE LIVE -->
+      <div class="demo-panel" id="panel-qx">
+        <div class="qx-box">
+          <div style="margin-bottom: 1.25rem;">
+            <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);">Live REST API Integration</span>
+            <h3 style="font-size: 1.15rem;">QuickExchange — Real-Time Currency Converter</h3>
           </div>
-          <div style="font-family: monospace; font-size: 1.1rem; font-weight: 700; color: var(--accent);" id="ledCountDisplay">LEDs: 5 / 5</div>
-        </div>
 
-        <div class="defuse-clue" id="defuseClue">
-          Click <strong>Power On / Arm</strong> to start the 5-LED countdown. Flip the red <strong>DIP switches (1–5)</strong> to match the target defusal code without covering the LDR light sensor!
-        </div>
+          <div class="qx-grid">
+            <div class="qx-field">
+              <label for="qxAmount">Amount & Source Currency</label>
+              <div style="display: flex; gap: 0.5rem;">
+                <input type="number" id="qxAmount" value="100" min="0" step="any" />
+                <select id="qxFrom" style="max-width: 110px;">
+                  <option value="EUR" selected>EUR (€)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="BRL">BRL (R$)</option>
+                  <option value="MZN">MZN (MT)</option>
+                  <option value="JPY">JPY (¥)</option>
+                </select>
+              </div>
+            </div>
 
-        <div class="circuit-wrapper">
-          <svg viewBox="0 0 760 440" class="circuit-svg" xmlns="http://w3.org">
-            <!-- USB Cable -->
-            <rect x="10" y="75" width="95" height="28" rx="3" fill="#334155"/>
-            <rect x="105" y="81" width="35" height="16" fill="#94a3b8"/>
-            <rect x="140" y="68" width="45" height="42" rx="2" fill="#cbd5e1" stroke="#64748b"/>
+            <button type="button" class="qx-swap" id="qxSwapBtn" title="Swap Currencies">⇄</button>
 
-            <!-- Arduino UNO Board -->
-            <rect x="185" y="45" width="255" height="175" rx="6" fill="#006d77"/>
-            <rect x="195" y="52" width="235" height="16" rx="2" fill="#0f172a"/>
-            <rect x="245" y="196" width="185" height="16" rx="2" fill="#0f172a"/>
-            
-            <!-- Arduino Labels & Logo -->
-            <text x="275" y="102" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="14">ARDUINO</text>
-            <circle cx="362" cy="97" r="11" fill="none" stroke="#ffffff" stroke-width="2.5"/>
-            <text x="362" y="101" fill="#ffffff" font-family="sans-serif" font-weight="bold" font-size="11" text-anchor="middle">UNO</text>
-            <circle cx="408" cy="108" r="4" fill="#4ade80"/>
-            <text x="416" y="111" fill="#ffffff" font-family="sans-serif" font-size="8">ON</text>
+            <div class="qx-field">
+              <label for="qxTo">Target Currency</label>
+              <select id="qxTo">
+                <option value="USD" selected>USD ($) — US Dollar</option>
+                <option value="EUR">EUR (€) — Euro</option>
+                <option value="GBP">GBP (£) — British Pound</option>
+                <option value="BRL">BRL (R$) — Brazilian Real</option>
+                <option value="MZN">MZN (MT) — Mozambican Metical</option>
+                <option value="JPY">JPY (¥) — Japanese Yen</option>
+              </select>
+            </div>
+          </div>
 
-            <!-- Microcontroller ATmega328P -->
-            <rect x="275" y="148" width="135" height="26" rx="2" fill="#1e293b"/>
-            <text x="342" y="164" fill="#94a3b8" font-family="monospace" font-size="9" text-anchor="middle">ATMEGA328P-PU</text>
-
-            <!-- Pin Labels Top (Digital 13..2) -->
-            <text x="255" y="78" fill="#cbd5e1" font-family="monospace" font-size="7.5">GND 13 12 11 10 9  8   7  6  5  4  3  2</text>
-            <!-- Pin Labels Bottom (Power + Analog) -->
-            <text x="268" y="192" fill="#cbd5e1" font-family="monospace" font-size="7.5">5V GND   A0 A1 A2 A3 A4 A5</text>
-
-            <!-- Breadboard -->
-            <rect x="175" y="255" width="320" height="165" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
-            <line x1="185" y1="270" x2="485" y2="270" stroke="#ef4444" stroke-width="1.5"/>
-            <line x1="185" y1="278" x2="485" y2="278" stroke="#3b82f6" stroke-width="1.5"/>
-            <line x1="185" y1="398" x2="485" y2="398" stroke="#ef4444" stroke-width="1.5"/>
-            <line x1="185" y1="406" x2="485" y2="406" stroke="#3b82f6" stroke-width="1.5"/>
-            <rect x="180" y="332" width="310" height="8" fill="#e2e8f0"/>
-
-            <!-- Wires: Arduino Pins 12..8 to Resistors/LEDs -->
-            <path d="M 283 56 L 283 25 L 520 25 L 520 235 L 235 235 L 235 290" fill="none" stroke="#94a3b8" stroke-width="2.5"/>
-            <path d="M 296 56 L 296 20 L 527 20 L 527 240 L 255 240 L 255 290" fill="none" stroke="#f97316" stroke-width="2.5"/>
-            <path d="M 309 56 L 309 15 L 534 15 L 534 245 L 275 245 L 275 290" fill="none" stroke="#eab308" stroke-width="2.5"/>
-            <path d="M 322 56 L 322 10 L 541 10 L 541 250 L 295 250 L 295 290" fill="none" stroke="#22c55e" stroke-width="2.5"/>
-            <path d="M 335 56 L 335 5 L 548 5 L 548 255 L 315 255 L 315 290" fill="none" stroke="#3b82f6" stroke-width="2.5"/>
-
-            <!-- Power 5V (Red) & GND (Black) Wires -->
-            <path d="M 275 208 L 275 230 L 470 230 L 470 270" fill="none" stroke="#ef4444" stroke-width="2.5"/>
-            <path d="M 255 56 L 255 32 L 455 32 L 455 278" fill="none" stroke="#1e293b" stroke-width="2.5"/>
-
-            <!-- LDR Sensor Wire to A0 (Orange) -->
-            <path d="M 325 208 L 325 224 L 348 224 L 348 345" fill="none" stroke="#f97316" stroke-width="2.5"/>
-
-            <!-- Wires: Arduino Pins 6..2 to Red DIP Switch -->
-            <path d="M 372 56 L 372 36 L 560 36 L 560 345 L 392 345" fill="none" stroke="#a855f7" stroke-width="2.2"/>
-            <path d="M 384 56 L 384 31 L 567 31 L 567 352 L 406 352" fill="none" stroke="#ec4899" stroke-width="2.2"/>
-            <path d="M 396 56 L 396 26 L 574 26 L 574 359 L 420 359" fill="none" stroke="#64748b" stroke-width="2.2"/>
-            <path d="M 408 56 L 408 21 L 581 21 L 581 366 L 434 366" fill="none" stroke="#06b6d4" stroke-width="2.2"/>
-            <path d="M 420 56 L 420 16 L 588 16 L 588 373 L 448 373" fill="none" stroke="#3b82f6" stroke-width="2.2"/>
-
-            <!-- 5 Resistors (Pins 12..8) -->
-            <g fill="#fde68a" stroke="#92400e" stroke-width="1">
-              <rect x="231" y="295" width="8" height="22" rx="2"/>
-              <rect x="251" y="295" width="8" height="22" rx="2"/>
-              <rect x="271" y="295" width="8" height="22" rx="2"/>
-              <rect x="291" y="295" width="8" height="22" rx="2"/>
-              <rect x="311" y="295" width="8" height="22" rx="2"/>
-            </g>
-
-            <!-- 5 Red Timer LEDs -->
-            <g id="ledGroup">
-              <circle id="led0" cx="235" cy="358" r="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
-              <circle id="led1" cx="255" cy="358" r="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
-              <circle id="led2" cx="275" cy="358" r="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
-              <circle id="led3" cx="295" cy="358" r="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
-              <circle id="led4" cx="315" cy="358" r="8" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
-            </g>
-            <text x="275" y="382" fill="#475569" font-family="sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle">TIMER LEDs (D12–D8)</text>
-
-            <!-- LDR Light Sensor (A0) -->
-            <circle cx="348" cy="358" r="10" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
-            <path d="M 342 355 Q 348 352 354 355 Q 348 358 342 358 Q 348 361 354 361" fill="none" stroke="#c2410c" stroke-width="1.5"/>
-            <text x="348" y="382" fill="#475569" font-family="sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle">LDR (A0)</text>
-
-            <!-- Red 5-Channel DIP Switch (Interactive) -->
-            <rect x="380" y="328" width="80" height="44" rx="3" fill="#dc2626" stroke="#7f1d1d" stroke-width="1.5"/>
-            <text x="420" y="322" fill="#475569" font-family="sans-serif" font-size="8.5" font-weight="bold" text-anchor="middle">DIP SWITCH (D6–D2)</text>
-
-            <!-- 5 Interactive Switch Channels -->
-            <g class="dip-toggle" data-idx="0">
-              <rect x="386" y="335" width="10" height="24" rx="1" fill="#991b1b"/>
-              <rect id="swKnob0" x="387" y="348" width="8" height="10" rx="1" fill="#ffffff"/>
-              <text x="391" y="369" fill="#ffffff" font-family="monospace" font-size="7" text-anchor="middle">1</text>
-            </g>
-            <g class="dip-toggle" data-idx="1">
-              <rect x="400" y="335" width="10" height="24" rx="1" fill="#991b1b"/>
-              <rect id="swKnob1" x="401" y="348" width="8" height="10" rx="1" fill="#ffffff"/>
-              <text x="405" y="369" fill="#ffffff" font-family="monospace" font-size="7" text-anchor="middle">2</text>
-            </g>
-            <g class="dip-toggle" data-idx="2">
-              <rect x="414" y="335" width="10" height="24" rx="1" fill="#991b1b"/>
-              <rect id="swKnob2" x="415" y="348" width="8" height="10" rx="1" fill="#ffffff"/>
-              <text x="419" y="369" fill="#ffffff" font-family="monospace" font-size="7" text-anchor="middle">3</text>
-            </g>
-            <g class="dip-toggle" data-idx="3">
-              <rect x="428" y="335" width="10" height="24" rx="1" fill="#991b1b"/>
-              <rect id="swKnob3" x="429" y="348" width="8" height="10" rx="1" fill="#ffffff"/>
-              <text x="433" y="369" fill="#ffffff" font-family="monospace" font-size="7" text-anchor="middle">4</text>
-            </g>
-            <g class="dip-toggle" data-idx="4">
-              <rect x="442" y="335" width="10" height="24" rx="1" fill="#991b1b"/>
-              <rect id="swKnob4" x="443" y="348" width="8" height="10" rx="1" fill="#ffffff"/>
-              <text x="447" y="369" fill="#ffffff" font-family="monospace" font-size="7" text-anchor="middle">5</text>
-            </g>
-          </svg>
-        </div>
-
-        <!-- LDR Anti-Tamper Slider -->
-        <div class="ldr-control">
-          <span>☀️ <strong>LDR Anti-Tamper Sensor (Pin A0):</strong> <span id="ldrValText">820 lux (Safe)</span></span>
-          <input type="range" id="ldrSlider" min="100" max="1000" value="820" />
-        </div>
-
-        <div class="defuse-footer">
-          <span class="defuse-msg" id="defuseMsg" style="color: var(--muted);">Circuit Status: Standby</span>
-          <button type="button" class="btn btn-primary" id="defuseStartBtn">Power On / Arm</button>
+          <div class="qx-result">
+            <div>
+              <div style="font-size: 0.85rem; color: var(--muted);" id="qxRateInfo">Fetching live market rate...</div>
+              <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent);" id="qxConverted">—</div>
+            </div>
+            <button type="button" class="btn btn-primary" id="qxConvertBtn">Convert Now</button>
+          </div>
         </div>
       </div>
     </section>
@@ -608,6 +502,68 @@
         }, 3000);
       });
 
+      // Ordered List Tab Switcher
+      const demoTabs = document.querySelectorAll('.demo-tab');
+      const demoPanels = document.querySelectorAll('.demo-panel');
+
+      demoTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          demoTabs.forEach(t => t.classList.remove('active'));
+          demoPanels.forEach(p => p.classList.remove('active'));
+
+          tab.classList.add('active');
+          const targetPanel = document.getElementById(tab.dataset.target);
+          if (targetPanel) targetPanel.classList.add('active');
+        });
+      });
+
+      // Widget 3: QuickExchange Live Currency API
+      const qxAmount = document.getElementById('qxAmount');
+      const qxFrom = document.getElementById('qxFrom');
+      const qxTo = document.getElementById('qxTo');
+      const qxRateInfo = document.getElementById('qxRateInfo');
+      const qxConverted = document.getElementById('qxConverted');
+
+      async function runQuickExchange() {
+        const amount = parseFloat(qxAmount.value) || 0;
+        const from = qxFrom.value;
+        const to = qxTo.value;
+
+        if (from === to) {
+          qxRateInfo.textContent = `1 ${from} = 1.0000 ${to}`;
+          qxConverted.textContent = `${amount.toFixed(2)} ${to}`;
+          return;
+        }
+
+        qxRateInfo.textContent = 'Fetching live exchange rate...';
+        try {
+          const apiEndpoint = 'https://' + 'https://er-api.com' + '/v6/latest/' + from;
+          const res = await fetch(apiEndpoint);
+          const data = await res.json();
+          const rate = data.rates[to];
+          const total = (amount * rate).toFixed(2);
+
+          qxRateInfo.textContent = `Live Rate: 1 ${from} = ${rate.toFixed(4)} ${to}`;
+          qxConverted.textContent = `${amount.toFixed(2)} ${from} = ${total} ${to}`;
+        } catch (err) {
+          qxRateInfo.textContent = 'Unable to reach live API right now.';
+          qxConverted.textContent = '—';
+        }
+      }
+
+      document.getElementById('qxConvertBtn').addEventListener('click', runQuickExchange);
+      document.getElementById('qxSwapBtn').addEventListener('click', () => {
+        const temp = qxFrom.value;
+        qxFrom.value = qxTo.value;
+        qxTo.value = temp;
+        runQuickExchange();
+      });
+      qxAmount.addEventListener('input', runQuickExchange);
+      qxFrom.addEventListener('change', runQuickExchange);
+      qxTo.addEventListener('change', runQuickExchange);
+
+      // Load initial rate
+      runQuickExchange();
 
     </script>
 
