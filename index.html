@@ -118,6 +118,38 @@
         </div>
       </div>
     </section>
+    <!-- WIDGET 2: OPERATION_DEFUSE SIMULATOR -->
+    <section id="defuse-sim">
+      <h2>Mini-Demo: Operation_Defuse</h2>
+      <p class="section-desc">Inspired by my Arduino hardware project. Read the logic clue and cut the right wire before the timer hits 00:00.</p>
+      
+      <div class="defuse-box">
+        <div class="defuse-top">
+          <div>
+            <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);">Arduino Logic Module</span>
+            <h3 style="font-size: 1.15rem;">5-Wire Defusal Sequence</h3>
+          </div>
+          <div class="defuse-timer" id="defuseTimer">00:15</div>
+        </div>
+
+        <div class="defuse-clue" id="defuseClue">
+          Press <strong>Start Simulation</strong> to arm the module and receive the defusal clue.
+        </div>
+
+        <div class="wires-grid" id="wiresContainer">
+          <button type="button" class="wire-btn wire-red" data-wire="RED" disabled>Red Wire</button>
+          <button type="button" class="wire-btn wire-blue" data-wire="BLUE" disabled>Blue Wire</button>
+          <button type="button" class="wire-btn wire-green" data-wire="GREEN" disabled>Green Wire</button>
+          <button type="button" class="wire-btn wire-yellow" data-wire="YELLOW" disabled>Yellow Wire</button>
+          <button type="button" class="wire-btn wire-white" data-wire="WHITE" disabled>White Wire</button>
+        </div>
+
+        <div class="defuse-status">
+          <span class="defuse-msg" id="defuseMsg" style="color: var(--muted);">Status: Standby</span>
+          <button type="button" class="btn btn-secondary" id="defuseStartBtn">Start Simulation</button>
+        </div>
+      </div>
+    </section>
 
     <!-- FEATURED PROJECTS -->
     <section>
@@ -340,6 +372,80 @@
         msgBox.value = `Hi Edson, I used your project estimator and would like to discuss a project:\n- Type: ${selType.label}\n- Scope: ${selScale.label}\n- Timeline: ${selSpeed.label}\n- Estimated Budget: ~€${total} (~${days} days)\n\nProject details: `;
         document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
         msgBox.focus();
+      });
+
+      // Widget 2: Operation_Defuse Simulator
+      const scenarios = [
+        { clue: 'Clue: Cut the wire whose color matches the sky on a clear day.', target: 'BLUE' },
+        { clue: 'Clue: Do NOT cut Red or Yellow. Cut the wire located in the exact middle (3rd wire).', target: 'GREEN' },
+        { clue: 'Clue: Light sensor triggered! Cut the first wire on the left to bypass anti-tamper.', target: 'RED' },
+        { clue: 'Clue: Voltage spike detected. Cut the wire with the longest color name (6 letters).', target: 'YELLOW' },
+        { clue: 'Clue: Final override: cut the last wire on the right.', target: 'WHITE' }
+      ];
+
+      let defuseInterval = null;
+      let timeLeft = 15;
+      let currentTarget = null;
+      let gameActive = false;
+
+      const timerEl = document.getElementById('defuseTimer');
+      const clueEl = document.getElementById('defuseClue');
+      const msgEl = document.getElementById('defuseMsg');
+      const startBtn = document.getElementById('defuseStartBtn');
+      const wireBtns = document.querySelectorAll('.wire-btn');
+
+      function endDefuseGame(won, reason) {
+        clearInterval(defuseInterval);
+        gameActive = false;
+        wireBtns.forEach(b => b.disabled = true);
+        startBtn.textContent = 'Play Again';
+        if (won) {
+          timerEl.classList.add('safe');
+          msgEl.style.color = '#4ade80';
+          msgEl.textContent = '✅ MODULE DEFUSED! Great job.';
+        } else {
+          timerEl.textContent = '00:00';
+          msgEl.style.color = '#f87171';
+          msgEl.textContent = `💥 BOOM! ${reason}`;
+        }
+      }
+
+      startBtn.addEventListener('click', () => {
+        clearInterval(defuseInterval);
+        const pick = scenarios[Math.floor(Math.random() * scenarios.length)];
+        currentTarget = pick.target;
+        timeLeft = 15;
+        gameActive = true;
+
+        timerEl.classList.remove('safe');
+        timerEl.textContent = '00:15';
+        clueEl.innerHTML = `<strong>${pick.clue}</strong>`;
+        msgEl.style.color = '#38bdf8';
+        msgEl.textContent = 'Status: Armed — Cut a wire!';
+        startBtn.textContent = 'Restart';
+
+        wireBtns.forEach(b => b.disabled = false);
+
+        defuseInterval = setInterval(() => {
+          timeLeft--;
+          timerEl.textContent = `00:${timeLeft < 10 ? '0' + timeLeft : timeLeft}`;
+          if (timeLeft <= 0) {
+            endDefuseGame(false, 'Time ran out!');
+          }
+        }, 1000);
+      });
+
+      wireBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!gameActive) return;
+          const chosen = btn.dataset.wire;
+          btn.disabled = true;
+          if (chosen === currentTarget) {
+            endDefuseGame(true);
+          } else {
+            endDefuseGame(false, `Wrong wire (${chosen})! The correct wire was ${currentTarget}.`);
+          }
+        });
       });
 
     </script>
