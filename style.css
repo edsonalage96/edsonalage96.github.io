@@ -460,13 +460,14 @@ footer a {
   font-weight: 600;
   font-size: 0.95rem;
 }
-/* Interactive Demos Selector (Ordered List) */
+/* Interactive Demos Selector (Vertical Ordered List) */
 .demo-menu {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
   margin-bottom: 1.5rem;
+  max-width: 540px;
 }
 
 .demo-tab {
