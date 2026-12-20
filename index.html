@@ -343,6 +343,20 @@
     </section>
 
     <script>
+      // 1. Ordered List Tab Switcher (executa primeiro para nunca ser bloqueado)
+      document.querySelectorAll('.demo-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.demo-panel').forEach(p => p.classList.remove('active'));
+  
+          tab.classList.add('active');
+          const target = document.getElementById(tab.getAttribute('data-target'));
+          if (target) {
+            target.classList.add('active');
+          }
+        });
+      });
+
       document.getElementById('contactForm').action = 'https://' + 'api.' + 'web3forms.com' + '/submit';
       
       // Widget 1: Project Estimator Logic
