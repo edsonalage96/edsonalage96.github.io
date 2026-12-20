@@ -77,86 +77,104 @@
     <!-- INTERACTIVE DEMOS HUB (ORDERED LIST) -->
     <section id="demos">
       <h2>Interactive Demos & Tools</h2>
-      <p class="section-desc">Select a demonstration from the list below to test live tools and hardware/software simulations.</p>
+      <p class="section-desc">Choose a demo below to test live tools and simulations.</p>
 
-      <!-- Ordered List Menu -->
       <ol class="demo-menu">
-        <li>
-          <button type="button" class="demo-tab active" data-target="panel-estimator">
-            <span class="demo-num">1</span> Project Scope & Budget Estimator
-          </button>
-        </li>
-        <li>
-          <button type="button" class="demo-tab" data-target="panel-defuse">
-            <span class="demo-num">2</span> Operation_Defuse (Arduino Circuit)
-          </button>
-        </li>
-        <li>
-          <button type="button" class="demo-tab" data-target="panel-qx">
-            <span class="demo-num">3</span> QuickExchange (Live Currency API)
-          </button>
-        </li>
+        <li><button type="button" class="demo-tab active" data-target="panel-estimator"><span class="demo-num">1</span> Budget Estimator</button></li>
+        <li><button type="button" class="demo-tab" data-target="panel-defuse"><span class="demo-num">2</span> Operation_Defuse Circuit</button></li>
+        <li><button type="button" class="demo-tab" data-target="panel-qx"><span class="demo-num">3</span> QuickExchange API</button></li>
       </ol>
 
-      <!-- DEMO 1: PROJECT ESTIMATOR -->
       <div class="demo-panel active" id="panel-estimator">
-        <!-- Cola aqui dentro a tua <div class="estimator-box">...</div> que já tens -->
-      </div>
-
-      <!-- DEMO 2: OPERATION_DEFUSE -->
-      <div class="demo-panel" id="panel-defuse">
-        <!-- Cola aqui dentro a tua <div class="defuse-box">...</div> com o SVG do Arduino que já tens -->
-      </div>
-
-      <!-- DEMO 3: QUICKEXCHANGE LIVE -->
-      <div class="demo-panel" id="panel-qx">
-        <div class="qx-box">
-          <div style="margin-bottom: 1.25rem;">
-            <span style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);">Live REST API Integration</span>
-            <h3 style="font-size: 1.15rem;">QuickExchange — Real-Time Currency Converter</h3>
-          </div>
-
-          <div class="qx-grid">
-            <div class="qx-field">
-              <label for="qxAmount">Amount & Source Currency</label>
-              <div style="display: flex; gap: 0.5rem;">
-                <input type="number" id="qxAmount" value="100" min="0" step="any" />
-                <select id="qxFrom" style="max-width: 110px;">
-                  <option value="EUR" selected>EUR (€)</option>
-                  <option value="USD">USD ($)</option>
-                  <option value="GBP">GBP (£)</option>
-                  <option value="BRL">BRL (R$)</option>
-                  <option value="MZN">MZN (MT)</option>
-                  <option value="JPY">JPY (¥)</option>
-                </select>
+        <div class="estimator-box">
+          <div class="est-grid">
+            <div>
+              <p class="est-label">1. Type</p>
+              <div class="est-options" id="estType">
+                <button type="button" class="est-opt selected" data-price="300" data-days="4" data-label="Web Site"><span>Website</span><span>€300</span></button>
+                <button type="button" class="est-opt" data-price="650" data-days="10" data-label="Web App"><span>Web App</span><span>€650</span></button>
+                <button type="button" class="est-opt" data-price="250" data-days="3" data-label="Automation"><span>Python Script</span><span>€250</span></button>
               </div>
             </div>
-
-            <button type="button" class="qx-swap" id="qxSwapBtn" title="Swap Currencies">⇄</button>
-
-            <div class="qx-field">
-              <label for="qxTo">Target Currency</label>
-              <select id="qxTo">
-                <option value="USD" selected>USD ($) — US Dollar</option>
-                <option value="EUR">EUR (€) — Euro</option>
-                <option value="GBP">GBP (£) — British Pound</option>
-                <option value="BRL">BRL (R$) — Brazilian Real</option>
-                <option value="MZN">MZN (MT) — Mozambican Metical</option>
-                <option value="JPY">JPY (¥) — Japanese Yen</option>
-              </select>
+            <div>
+              <p class="est-label">2. Scope</p>
+              <div class="est-options" id="estScale">
+                <button type="button" class="est-opt selected" data-mult="1" data-days="0" data-label="Basic"><span>Standard</span><span>1.0x</span></button>
+                <button type="button" class="est-opt" data-mult="1.5" data-days="5" data-label="Custom API"><span>With APIs</span><span>1.5x</span></button>
+              </div>
             </div>
           </div>
+          <div class="est-summary">
+            <div>
+              <div class="est-meta">Estimate</div>
+              <div class="est-price" id="estTotal">€300 <span>• ~4 days</span></div>
+            </div>
+            <button type="button" class="btn btn-primary" id="applyEstimateBtn">Use Estimate ↓</button>
+          </div>
+        </div>
+      </div>
 
+      <div class="demo-panel" id="panel-defuse">
+        <div class="defuse-box">
+          <div class="defuse-header">
+            <h3>Arduino UNO Bench</h3>
+            <div id="ledCountDisplay" style="font-family:monospace;font-weight:700;color:var(--accent);">LEDs: 5 / 5</div>
+          </div>
+          <div class="defuse-clue" id="defuseClue">Click <strong>Arm</strong>, then flip the right DIP switches before the 5 LEDs turn off.</div>
+          <div class="circuit-wrapper">
+            <svg viewBox="0 0 500 220" class="circuit-svg">
+              <rect x="20" y="20" width="180" height="170" rx="6" fill="#006d77"/>
+              <text x="110" y="65" fill="#fff" font-family="sans-serif" font-weight="bold" font-size="14" text-anchor="middle">ARDUINO UNO</text>
+              <rect x="230" y="20" width="250" height="170" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+              <circle id="led0" cx="265" cy="70" r="8" fill="#ef4444"/><circle id="led1" cx="290" cy="70" r="8" fill="#ef4444"/>
+              <circle id="led2" cx="315" cy="70" r="8" fill="#ef4444"/><circle id="led3" cx="340" cy="70" r="8" fill="#ef4444"/>
+              <circle id="led4" cx="365" cy="70" r="8" fill="#ef4444"/>
+              <rect x="255" y="110" width="120" height="45" rx="3" fill="#dc2626"/>
+              <g class="dip-toggle" data-idx="0"><rect id="swKnob0" x="265" y="132" width="12" height="14" fill="#fff"/></g>
+              <g class="dip-toggle" data-idx="1"><rect id="swKnob1" x="287" y="132" width="12" height="14" fill="#fff"/></g>
+              <g class="dip-toggle" data-idx="2"><rect id="swKnob2" x="309" y="132" width="12" height="14" fill="#fff"/></g>
+              <g class="dip-toggle" data-idx="3"><rect id="swKnob3" x="331" y="132" width="12" height="14" fill="#fff"/></g>
+              <g class="dip-toggle" data-idx="4"><rect id="swKnob4" x="353" y="132" width="12" height="14" fill="#fff"/></g>
+            </svg>
+          </div>
+          <div class="ldr-control">
+            <span>LDR Sensor (A0): <strong id="ldrValText">820 lux</strong></span>
+            <input type="range" id="ldrSlider" min="100" max="1000" value="820" />
+          </div>
+          <div class="defuse-footer">
+            <span class="defuse-msg" id="defuseMsg">Standby</span>
+            <button type="button" class="btn btn-primary" id="defuseStartBtn">Arm Circuit</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-panel" id="panel-qx">
+        <div class="qx-box">
+          <div class="qx-grid">
+            <div class="qx-field">
+              <label for="qxAmount">Amount & From</label>
+              <div style="display:flex;gap:0.5rem;">
+                <input type="number" id="qxAmount" value="100" />
+                <select id="qxFrom"><option value="EUR" selected>EUR</option><option value="USD">USD</option><option value="GBP">GBP</option><option value="BRL">BRL</option></select>
+              </div>
+            </div>
+            <button type="button" class="qx-swap" id="qxSwapBtn">⇄</button>
+            <div class="qx-field">
+              <label for="qxTo">To</label>
+              <select id="qxTo"><option value="USD" selected>USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="BRL">BRL</option></select>
+            </div>
+          </div>
           <div class="qx-result">
             <div>
-              <div style="font-size: 0.85rem; color: var(--muted);" id="qxRateInfo">Fetching live market rate...</div>
-              <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent);" id="qxConverted">—</div>
+              <div id="qxRateInfo" style="font-size:0.85rem;color:var(--muted);">Ready</div>
+              <div id="qxConverted" style="font-size:1.4rem;font-weight:700;color:var(--accent);">—</div>
             </div>
-            <button type="button" class="btn btn-primary" id="qxConvertBtn">Convert Now</button>
+            <button type="button" class="btn btn-primary" id="qxConvertBtn">Convert</button>
           </div>
         </div>
       </div>
     </section>
+
 
 
     <!-- FEATURED PROJECTS -->
