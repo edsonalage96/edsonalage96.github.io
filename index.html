@@ -4,83 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Edson Fernando Alage — Software Engineer & Web Developer</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: #334155;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
-    .container { max-width: 920px; margin: 0 auto; }
-    
-    /* Header / Hero */
-    header { padding: 3rem 0 2.5rem; border-bottom: 1px solid var(--border); }
-    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); font-size: 0.85rem; font-weight: 600; padding: 0.3rem 0.75rem; border-radius: 999px; margin-bottom: 1rem; }
-    h1 { font-size: 2.6rem; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
-    .subtitle { font-size: 1.25rem; color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
-    .bio { color: var(--muted); max-width: 680px; margin-bottom: 1.75rem; font-size: 1.05rem; }
-    
-    /* Buttons & Links */
-    .cta-group { display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center; }
-    .btn { padding: 0.75rem 1.3rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: opacity 0.2s; cursor: pointer; border: none; display: inline-block; }
-    .btn:hover { opacity: 0.9; }
-    .btn-primary { background: var(--accent); color: #0f172a; }
-    .btn-secondary { border: 1px solid #475569; color: var(--text); background: transparent; }
-    .contact-bar { margin-top: 1.5rem; font-size: 0.9rem; color: var(--muted); display: flex; gap: 1.5rem; flex-wrap: wrap; }
-    .contact-bar a { color: var(--text); text-decoration: none; }
-    .contact-bar a:hover { color: var(--accent); }
+  <link rel="stylesheet" href="style.css" />
 
-    /* Sections */
-    section { padding: 2.75rem 0; border-bottom: 1px solid var(--border); }
-    h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
-    .section-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
-
-    /* Grids & Cards */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.2rem; }
-    .card { background: var(--card); padding: 1.4rem; border-radius: 10px; border: 1px solid transparent; transition: border-color 0.2s; display: flex; flex-direction: column; justify-content: space-between; }
-    .card:hover { border-color: #475569; }
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.6rem; }
-    .card h3 { font-size: 1.15rem; color: var(--text); }
-    .repo-link { color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
-    .repo-link:hover { text-decoration: underline; }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
-    
-    /* Tags */
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
-    .tag { font-size: 0.75rem; background: #0f172a; color: var(--accent); padding: 0.25rem 0.6rem; border-radius: 4px; font-weight: 500; }
-
-    /* Education */
-    .edu-box { background: var(--card); padding: 1.4rem; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    .edu-box h3 { font-size: 1.1rem; }
-    .edu-box span { color: var(--accent); font-size: 0.9rem; font-weight: 500; }
-
-    /* Contact Form */
-    .contact-form { background: var(--card); padding: 1.75rem; border-radius: 10px; max-width: 640px; }
-    .form-group { margin-bottom: 1.1rem; }
-    .form-group label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--text); }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 0.75rem; border-radius: 6px; border: 1px solid #334155;
-      background: #0f172a; color: var(--text); font-size: 0.95rem;
-    }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      outline: none; border-color: var(--accent);
-    }
-
-    /* Footer */
-    footer { padding-top: 2.5rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
-    footer a { color: var(--accent); text-decoration: none; margin: 0 0.6rem; }
-    
-    @media (max-width: 500px) {
-      .grid-2 { grid-template-columns: 1fr; }
-      h1 { font-size: 2rem; }
-    }
-  </style>
 </head>
 <body>
   <div class="container">
@@ -146,6 +71,50 @@
             <span class="tag">Machine Learning</span>
             <span class="tag">Distributed Systems</span>
           </div>
+        </div>
+      </div>
+    </section>
+    <!-- WIDGET 1: INTERACTIVE PROJECT ESTIMATOR -->
+    <section id="estimator">
+      <h2>Interactive Project Estimator</h2>
+      <p class="section-desc">Planning a freelance or commercial project? Configure your scope below to get an instant time and budget estimate.</p>
+      
+      <div class="estimator-box">
+        <div class="est-grid">
+          <div>
+            <p class="est-label">1. Project Type</p>
+            <div class="est-options" id="estType">
+              <button type="button" class="est-opt selected" data-price="300" data-days="4" data-label="Landing Page / Portfolio"><span>Landing Page / Site</span><span>€300</span></button>
+              <button type="button" class="est-opt" data-price="650" data-days="10" data-label="Full-Stack Web App"><span>Full-Stack Web App</span><span>€650</span></button>
+              <button type="button" class="est-opt" data-price="250" data-days="3" data-label="Python Automation / Scraper"><span>Python Automation</span><span>€250</span></button>
+              <button type="button" class="est-opt" data-price="550" data-days="8" data-label="AI / Data Pipeline"><span>AI / Data Solution</span><span>€550</span></button>
+            </div>
+          </div>
+
+          <div>
+            <p class="est-label">2. Complexity & Integrations</p>
+            <div class="est-options" id="estScale">
+              <button type="button" class="est-opt selected" data-mult="1" data-days="0" data-label="Standard (MVP)"><span>Standard (Core Features)</span><span>1.0x</span></button>
+              <button type="button" class="est-opt" data-mult="1.4" data-days="4" data-label="Custom APIs & Database"><span>Custom APIs & Database</span><span>1.4x</span></button>
+              <button type="button" class="est-opt" data-mult="1.8" data-days="8" data-label="Advanced / Multi-System"><span>Advanced / Full System</span><span>1.8x</span></button>
+            </div>
+          </div>
+
+          <div>
+            <p class="est-label">3. Delivery Timeline</p>
+            <div class="est-options" id="estSpeed">
+              <button type="button" class="est-opt selected" data-mult="1" data-days="0" data-label="Flexible Timeline"><span>Standard Pace</span><span>Normal</span></button>
+              <button type="button" class="est-opt" data-mult="1.25" data-days="-2" data-label="Priority / Fast-Track"><span>Priority / Fast-Track</span><span>+25%</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="est-summary">
+          <div>
+            <div class="est-meta">Estimated Investment & Delivery</div>
+            <div class="est-price" id="estTotal">€300 <span>• ~4 days</span></div>
+          </div>
+          <button type="button" class="btn btn-primary" id="applyEstimateBtn">Use This Estimate in Contact Form ↓</button>
         </div>
       </div>
     </section>
@@ -335,6 +304,44 @@
 
     <script>
       document.getElementById('contactForm').action = 'https://' + 'api.' + 'web3forms.com' + '/submit';
+      
+      // Widget 1: Project Estimator Logic
+      let selType = { price: 300, days: 4, label: 'Landing Page / Portfolio' };
+      let selScale = { mult: 1, days: 0, label: 'Standard (MVP)' };
+      let selSpeed = { mult: 1, days: 0, label: 'Flexible Timeline' };
+
+      function updateEstimate() {
+        const total = Math.round(selType.price * selScale.mult * selSpeed.mult);
+        const days = Math.max(2, selType.days + selScale.days + selSpeed.days);
+        document.getElementById('estTotal').innerHTML = `€${total} <span>• ~${days} days</span>`;
+        return { total, days };
+      }
+
+      function bindGroup(groupId, callback) {
+        const btns = document.querySelectorAll(`#${groupId} .est-opt`);
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            callback(btn);
+            updateEstimate();
+          });
+        });
+      }
+
+      bindGroup('estType', b => selType = { price: +b.dataset.price, days: +b.dataset.days, label: b.dataset.label });
+      bindGroup('estScale', b => selScale = { mult: +b.dataset.mult, days: +b.dataset.days, label: b.dataset.label });
+      bindGroup('estSpeed', b => selSpeed = { mult: +b.dataset.mult, days: +b.dataset.days, label: b.dataset.label });
+
+      document.getElementById('applyEstimateBtn').addEventListener('click', () => {
+        const { total, days } = updateEstimate();
+        const msgBox = document.getElementById('message');
+        document.getElementById('type').value = 'Freelance / Commercial Project';
+        msgBox.value = `Hi Edson, I used your project estimator and would like to discuss a project:\n- Type: ${selType.label}\n- Scope: ${selScale.label}\n- Timeline: ${selSpeed.label}\n- Estimated Budget: ~€${total} (~${days} days)\n\nProject details: `;
+        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        msgBox.focus();
+      });
+
     </script>
 
 
