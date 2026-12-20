@@ -1,119 +1,159 @@
-    <!-- EDUCATION -->
-    <section>
-      <h2>Education</h2>
-      <div class="edu-box">
-        <div>
-          <h3>BSc in Informatics Engineering (Engenharia Informática)</h3>
-          <p style="color: var(--muted); font-size: 0.95rem;">University of Coimbra — Coimbra, Portugal</p>
-        </div>
-        <span>Final-Year Student</span>
-      </div>
-    </section>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edson Fernando Alage — Software Engineer & Web Developer</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230f172a'/><text x='50' y='67' font-size='50' font-family='sans-serif' font-weight='bold' fill='%2338bdf8' text-anchor='middle'>EA</text></svg>" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --nav-bg: rgba(15, 23, 42, 0.88);
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-text: #0f172a;
+      --border: #334155;
+      --tag-bg: #0f172a;
+    }
+    [data-theme="light"] {
+      --bg: #f8fafc;
+      --nav-bg: rgba(248, 250, 252, 0.9);
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-text: #ffffff;
+      --border: #e2e8f0;
+      --tag-bg: #f1f5f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; transition: background 0.25s, color 0.25s; }
+    
+    /* Sticky Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--nav-bg); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 940px; margin: 0 auto; padding: 0.85rem 1.25rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .logo { font-weight: 700; font-size: 1.05rem; color: var(--text); text-decoration: none; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .theme-btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 0.35rem 0.65rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 500;
+    }
+    .theme-btn:hover { border-color: var(--accent); }
 
-    <!-- CONTACT FORM -->
-    <section id="contact">
-      <h2>Get In Touch</h2>
-      <p class="section-desc">Have a freelance project, business inquiry, or job opportunity? Send me a direct message.</p>
-      
-      <form class="contact-form" id="contactForm" method="POST">
-        <input type="hidden" name="access_key" value="COLE_A_SUA_ACCESS_KEY_AQUI" />
-        <input type="hidden" name="subject" value="New Portfolio Contact — Edson Alage" />
-        <input type="hidden" name="from_name" value="Portfolio edsonalage96.github.io" />
-        <input type="hidden" name="redirect" id="redirectUrl" value="" />
-        <input type="checkbox" name="botcheck" style="display: none;" />
-        
-        <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" placeholder="John Doe" required />
-        </div>
+    .container { max-width: 940px; margin: 0 auto; padding: 0 1.25rem 3rem; }
+    
+    /* Header / Hero */
+    header { padding: 3.5rem 0 2.75rem; border-bottom: 1px solid var(--border); }
+    .badge { display: inline-block; background: rgba(56, 189, 248, 0.14); color: var(--accent); font-size: 0.85rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 999px; margin-bottom: 1rem; }
+    h1 { font-size: 2.65rem; letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+    .subtitle { font-size: 1.2rem; color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
+    .bio { color: var(--muted); max-width: 680px; margin-bottom: 1.75rem; font-size: 1.05rem; }
+    
+    /* Buttons & Links */
+    .cta-group { display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center; }
+    .btn { padding: 0.75rem 1.3rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: opacity 0.2s, transform 0.15s; cursor: pointer; border: none; display: inline-block; }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-text); }
+    .btn-secondary { border: 1px solid var(--border); color: var(--text); background: var(--card); }
+    .contact-bar { margin-top: 1.5rem; font-size: 0.9rem; color: var(--muted); display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .contact-bar a { color: var(--text); text-decoration: none; }
+    .contact-bar a:hover { color: var(--accent); }
 
-        <div class="form-group">
-          <label for="email">Your Email</label>
-          <input type="email" id="email" name="email" placeholder="john@company.com" required />
-        </div>
+    /* Sections */
+    section { padding: 2.75rem 0; border-bottom: 1px solid var(--border); scroll-margin-top: 4.5rem; }
+    h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .section-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
 
-        <div class="form-group">
-          <label for="type">Inquiry Type</label>
-          <select id="type" name="inquiry_type">
-            <option value="Freelance / Commercial Project">Freelance / Commercial Project</option>
-            <option value="Full-Time Job Opportunity">Full-Time Job Opportunity</option>
-            <option value="Collaboration / Other">Collaboration / Other</option>
-          </select>
-        </div>
+    /* Grids & Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.1rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.2rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .card {
+      background: var(--card); padding: 1.4rem; border-radius: 10px;
+      border: 1px solid var(--border); transition: border-color 0.2s, transform 0.2s;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.6rem; }
+    .card h3 { font-size: 1.12rem; color: var(--text); }
+    .repo-link { color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+    .repo-link:hover { text-decoration: underline; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1rem; }
 
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" placeholder="Tell me about your project, timeline, or role..." required></textarea>
-        </div>
+    /* Tech Stack */
+    .stack-group h3 { font-size: 0.95rem; color: var(--accent); margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    
+    /* Tags */
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+    .tag { font-size: 0.76rem; background: var(--tag-bg); color: var(--accent); padding: 0.28rem 0.65rem; border-radius: 5px; font-weight: 500; border: 1px solid var(--border); }
 
-        <button type="submit" class="btn btn-primary">Send Message</button>
-      </form>
-    </section>
+    /* Project Filter Buttons */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .filter-btn {
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+    .filter-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+    .project-card.hidden { display: none; }
 
-    <!-- FOOTER -->
-    <footer>
-      <p>Edson Fernando Alage © 2026 • Available for Freelance & Full-Time Opportunities</p>
-      <p style="margin-top: 0.5rem;">
-        <a href="mailto:Edsonalage96@gmail.com">Email</a> •
-        <a href="#" id="footerGithub" target="_blank">GitHub</a> •
-        <a href="#" id="footerLinkedin" target="_blank">LinkedIn</a>
-      </p>
-    </footer>
+    /* Education */
+    .edu-box { background: var(--card); border: 1px solid var(--border); padding: 1.4rem; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .edu-box h3 { font-size: 1.1rem; }
+    .edu-box span { color: var(--accent); font-size: 0.9rem; font-weight: 600; }
 
-  </div>
-
-  <script>
-    // 1. Dynamic URLs (prevents copy-paste issues)
-    const baseDomain = 'edsonalage96.github.io';
-    document.getElementById('contactForm').action = 'https://' + 'api.' + 'web3forms.com' + '/submit';
-    document.getElementById('redirectUrl').value = 'https://' + baseDomain;
-    document.getElementById('footerGithub').href = 'https://' + 'https://github.com';
-    document.getElementById('footerLinkedin').href = 'https://' + 'https://linkedin.com';
-
-    // 2. Light / Dark Mode Toggle
-    const themeToggle = document.getElementById('themeToggle');
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    if (savedTheme === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
-      themeToggle.textContent = '🌙 Dark';
+    /* Contact Form */
+    .contact-form { background: var(--card); border: 1px solid var(--border); padding: 1.75rem; border-radius: 10px; max-width: 640px; }
+    .form-group { margin-bottom: 1.1rem; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--text); }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 0.75rem; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.95rem;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--accent);
     }
 
-    themeToggle.addEventListener('click', () => {
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      if (isLight) {
-        document.documentElement.removeAttribute('data-theme');
-        localStorage.setItem('theme', 'dark');
-        themeToggle.textContent = '☀️ Light';
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('theme', 'light');
-        themeToggle.textContent = '🌙 Dark';
-      }
-    });
+    /* Footer */
+    footer { padding-top: 2.5rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+    footer a { color: var(--accent); text-decoration: none; margin: 0 0.6rem; }
+    
+    @media (max-width: 600px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      h1 { font-size: 2rem; }
+      .nav-links a { display: none; }
+    }
+  </style>
+</head>
+<body>
 
-    // 3. Interactive Project Filter
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        const filter = btn.getAttribute('data-filter');
-        projectCards.forEach(card => {
-          const categories = card.getAttribute('data-category').split(' ');
-          if (filter === 'all' || categories.includes(filter)) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-      });
-    });
-  </script>
-</body>
-</html>
+  <!-- STICKY NAVBAR -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">Edson<span>.dev</span></a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle Theme">☀️ Light</button>
+      </div>
+    </div>
+  </nav>
   <div class="container">
     
     <!-- HERO / INTRODUCTION -->
@@ -128,8 +168,8 @@
       <div class="cta-group">
         <a href="#contact" class="btn btn-primary">Hire Me / Get in Touch</a>
         <a href="cv-edson-alage.pdf" download class="btn btn-secondary">Download CV (PDF)</a>
-        <a href="https://github.com" target="_blank" class="btn btn-secondary">GitHub</a>
-        <a href="https://linkedin.com" target="_blank" class="btn btn-secondary">LinkedIn</a>
+        <a href="https://github.com/edsonalage96" target="_blank" class="btn btn-secondary">GitHub</a>
+        <a href="https://www.linkedin.com/in/edson-alage-4015ab273/" target="_blank" class="btn btn-secondary">LinkedIn</a>
       </div>
 
       <div class="contact-bar">
@@ -384,7 +424,7 @@
       <p class="section-desc">Have a freelance project, business inquiry, or job opportunity? Send me a direct message.</p>
       
       <form class="contact-form" id="contactForm" method="POST">
-        <input type="hidden" name="access_key" value="COLE_A_SUA_ACCESS_KEY_AQUI" />
+        <input type="hidden" name="access_key" value="3cf944e8-ace4-4acf-8cd2-f5b00cd69902" />
         <input type="hidden" name="subject" value="New Portfolio Contact — Edson Alage" />
         <input type="hidden" name="from_name" value="Portfolio edsonalage96.github.io" />
         <input type="hidden" name="redirect" id="redirectUrl" value="" />
