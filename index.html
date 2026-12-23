@@ -83,6 +83,7 @@
         <li><button type="button" class="demo-tab active" data-target="panel-estimator"><span class="demo-num">1</span> Project Scope & Budget Estimator</button></li>
         <li><button type="button" class="demo-tab" data-target="panel-defuse"><span class="demo-num">2</span> Operation_Defuse (Arduino UNO Circuit)</button></li>
         <li><button type="button" class="demo-tab" data-target="panel-qx"><span class="demo-num">3</span> QuickExchange (Live Currency Converter)</button></li>
+        <li><button type="button" class="demo-tab" data-target="panel-nicefile"><span class="demo-num">4</span> Nicefile (Automated File Organizer)</button></li>
       </ol>
 
       <!-- DEMO 1: PROJECT ESTIMATOR -->
@@ -235,6 +236,42 @@
           </div>
         </div>
       </div>
+      <!-- DEMO 4: NICEFILE SIMULATOR -->
+      <div class="demo-panel" id="panel-nicefile">
+        <div class="nf-box">
+          <div class="nf-header">
+            <div>
+              <span style="font-size:0.78rem;text-transform:uppercase;color:var(--muted);">Python CLI Automation • config.json Mapping</span>
+              <h3 style="font-size:1.15rem;">Nicefile — Directory Auto-Organizer</h3>
+            </div>
+            <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="nfAddFileBtn">+ Add Random File</button>
+              <button type="button" class="btn btn-primary" id="nfRunBtn">▶ Run nicefile.py</button>
+            </div>
+          </div>
+
+          <div class="nf-workspace">
+            <div class="nf-pane">
+              <div class="nf-pane-title">📂 ./Downloads (Unsorted Root)</div>
+              <div class="nf-file-list" id="nfRootFiles"></div>
+            </div>
+
+            <div class="nf-pane">
+              <div class="nf-pane-title">🗂️ Organized Subdirectories</div>
+              <div id="nfSortedFolders">
+                <span style="color:var(--muted);font-size:0.85rem;">Click <strong>Run nicefile.py</strong> to sort files by extension...</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="nf-terminal" id="nfLog">$ python nicefile.py — Ready (7 files waiting in root directory)</div>
+
+          <div style="text-align:right;">
+            <button type="button" class="btn btn-secondary" id="nfResetBtn">Reset Demo</button>
+          </div>
+        </div>
+      </div>
+
     </section>
    
     <!-- FEATURED PROJECTS -->
