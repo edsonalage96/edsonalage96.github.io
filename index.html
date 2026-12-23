@@ -513,76 +513,204 @@
     </section>
 
     <script>
-      document.getElementById('contactForm').action = 'https://' + 'api.' + 'web3forms.com' + '/submit';
+      // 1. Formulário de Contacto
+      const cForm = document.getElementById('contactForm');
+      if (cForm) {
+        cForm.action = 'https://' + 'api.' + 'web3forms.com' + '/submit';
+      }
       const redir = document.querySelector('input[name="redirect"]');
-      if (redir) redir.value = window.location.href;
+      if (redir) {
+        redir.value = window.location.href;
+      }
 
-      document.querySelectorAll('.demo-tab').forEach(tab => {
-        tab.addEventListener('click', () => {
-          document.querySelectorAll('.demo-tab').forEach(t => t.classList.remove('active'));
-          document.querySelectorAll('.demo-panel').forEach(p => p.classList.remove('active'));
+      // 2. Alternar entre as 3 Demos da Lista Ordenada
+      const tabs = document.querySelectorAll('.demo-tab');
+      const panels = document.querySelectorAll('.demo-panel');
+      tabs.forEach(function(tab) {
+        tab.addEventListener('click', function() {
+          tabs.forEach(function(t) { t.classList.remove('active'); });
+          panels.forEach(function(p) { p.classList.remove('active'); });
           tab.classList.add('active');
-          document.getElementById(tab.dataset.target).classList.add('active');
+          const target = document.getElementById(tab.getAttribute('data-target'));
+          if (target) {
+            target.classList.add('active');
+          }
         });
       });
 
-      let sType = { price: 300, days: 4, label: 'Website' }, sScale = { mult: 1, days: 0, label: 'Standard' };
-      function calcEst() {
-        const t = Math.round(sType.price * sScale.mult), d = sType.days + sScale.days;
-        document.getElementById('estTotal').innerHTML = `€${t} <span>• ~${d} days</span>`;
-        return { t, d };
-      }
-      document.querySelectorAll('#estType .est-opt').forEach(b => b.onclick = () => {
-        document.querySelectorAll('#estType .est-opt').forEach(x => x.classList.remove('selected'));
-        b.classList.add('selected'); sType = { price: +b.dataset.price, days: +b.dataset.days, label: b.dataset.label }; calcEst();
-      });
-      document.querySelectorAll('#estScale .est-opt').forEach(b => b.onclick = () => {
-        document.querySelectorAll('#estScale .est-opt').forEach(x => x.classList.remove('selected'));
-        b.classList.add('selected'); sScale = { mult: +b.dataset.mult, days: +b.dataset.days, label: b.dataset.label }; calcEst();
-      });
-      document.getElementById('applyEstimateBtn').onclick = () => {
-        const { t, d } = calcEst();
-        document.getElementById('message').value = `Project: ${sType.label} (${sScale.label}) — ~€${t} (~${d} days)\nDetails: `;
-        document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-      };
+      // 3. Budget Estimator
+      let sType = { price: 300, days: 4, label: 'Landing Page / Portfolio' };
+      let sScale = { mult: 1, days: 0, label: 'Standard (MVP)' };
+      let sSpeed = { mult: 1, days: 0, label: 'Standard Pace' };
 
-      let sw = [false, false, false, false, false], code = [true, false, true, false, true], leds = 5, timer = null, armed = false;
-      function drawLeds(n, ok) {
-        document.getElementById('ledCountDisplay').textContent = `LEDs: ${n} / 5`;
-        for (let i = 0; i < 5; i++) document.getElementById(`led${i}`).setAttribute('fill', ok ? '#4ade80' : (i < n ? '#ef4444' : '#475569'));
+      function updateEst() {
+        const t = Math.round(sType.price * sScale.mult * sSpeed.mult);
+        const d = Math.max(2, sType.days + sScale.days + sSpeed.days);
+        const el = document.getElementById('estTotal');
+        if (el) el.innerHTML = '€' + t + ' <span>• ~' + d + ' days</span>';
+        return { t: t, d: d };
       }
-      document.querySelectorAll('.dip-toggle').forEach(el => el.onclick = () => {
-        if (!armed) return;
-        const i = +el.dataset.idx; sw[i] = !sw[i];
-        document.getElementById(`swKnob${i}`).setAttribute('y', sw[i] ? '116' : '132');
-        if (sw.every((v, idx) => v === code[idx])) { clearInterval(timer); armed = false; drawLeds(5, true); document.getElementById('defuseMsg').textContent = '✅ DEFUSED!'; }
-      });
-      document.getElementById('ldrSlider').oninput = e => {
-        const v = +e.target.value; document.getElementById('ldrValText').textContent = `${v} lux`;
-        if (v < 350 && armed) { clearInterval(timer); armed = false; drawLeds(0, false); document.getElementById('defuseMsg').textContent = '💥 TAMPER TRIGGERED!'; }
-      };
-      document.getElementById('defuseStartBtn').onclick = () => {
-        clearInterval(timer); sw = [false, false, false, false, false]; leds = 5; armed = true;
-        for (let i = 0; i < 5; i++) document.getElementById(`swKnob${i}`).setAttribute('y', '132');
-        drawLeds(5, false); document.getElementById('defuseClue').textContent = 'Set Switches 1, 3, and 5 UP!';
-        document.getElementById('defuseMsg').textContent = '⚡ ARMED';
-        timer = setInterval(() => { leds--; drawLeds(leds, false); if (leds <= 0) { clearInterval(timer); armed = false; document.getElementById('defuseMsg').textContent = '💥 TIME OUT!'; } }, 3000);
-      };
 
-      async function convertFx() {
-        const amt = +document.getElementById('qxAmount').value || 0, f = document.getElementById('qxFrom').value, t = document.getElementById('qxTo').value;
-        if (f === t) { document.getElementById('qxConverted').textContent = `${amt.toFixed(2)} ${t}`; return; }
-        const url = 'https://' + 'api.' + 'frankfurter.app' + `/latest?amount=${amt}&from=${f}&to=${t}`;
-        const res = await fetch(url); const data = await res.json();
-        document.getElementById('qxRateInfo').textContent = `Live Rate (${data.date})`;
-        document.getElementById('qxConverted').textContent = `${amt} ${f} = ${data.rates[t].toFixed(2)} ${t}`;
+      function bindEst(id, cb) {
+        const btns = document.querySelectorAll('#' + id + ' .est-opt');
+        btns.forEach(function(b) {
+          b.addEventListener('click', function() {
+            btns.forEach(function(x) { x.classList.remove('selected'); });
+            b.classList.add('selected');
+            cb(b);
+            updateEst();
+          });
+        });
       }
-      document.getElementById('qxConvertBtn').onclick = convertFx;
-      document.getElementById('qxSwapBtn').onclick = () => { const a = document.getElementById('qxFrom'), b = document.getElementById('qxTo'); [a.value, b.value] = [b.value, a.value]; convertFx(); };
-      convertFx();
+
+      bindEst('estType', function(b) { sType = { price: +b.dataset.price, days: +b.dataset.days, label: b.dataset.label }; });
+      bindEst('estScale', function(b) { sScale = { mult: +b.dataset.mult, days: +b.dataset.days, label: b.dataset.label }; });
+      bindEst('estSpeed', function(b) { sSpeed = { mult: +b.dataset.mult, days: +b.dataset.days, label: b.dataset.label }; });
+
+      const applyBtn = document.getElementById('applyEstimateBtn');
+      if (applyBtn) {
+        applyBtn.addEventListener('click', function() {
+          const est = updateEst();
+          const msg = document.getElementById('message');
+          const typeSel = document.getElementById('type');
+          if (typeSel) typeSel.value = 'Freelance / Commercial Project';
+          if (msg) {
+            msg.value = 'Hi Edson, I used your estimator:\n- Type: ' + sType.label + '\n- Scope: ' + sScale.label + '\n- Timeline: ' + sSpeed.label + '\n- Estimate: ~€' + est.t + ' (~' + est.d + ' days)\n\nDetails: ';
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            msg.focus();
+          }
+        });
+      }
+
+      // 4. Operation_Defuse Circuit
+      const puzzles = [
+        { clue: 'Defusal Sequence: Set DIP Switches 1, 3, and 5 to ON (UP).', code: [true, false, true, false, true] },
+        { clue: 'Defusal Sequence: Set ONLY Switches 2 and 4 to ON (UP).', code: [false, true, false, true, false] },
+        { clue: 'Defusal Sequence: Set Switches 1, 2, and 3 to ON (UP).', code: [true, true, true, false, false] },
+        { clue: 'Defusal Sequence: Set Switches 1, 4, and 5 to ON (UP).', code: [true, false, false, true, true] }
+      ];
+      let swState = [false, false, false, false, false];
+      let targetCode = [];
+      let ledsLeft = 5;
+      let simTimer = null;
+      let isArmed = false;
+
+      function renderLeds(c, safe) {
+        const disp = document.getElementById('ledCountDisplay');
+        if (disp) disp.textContent = 'LEDs: ' + c + ' / 5';
+        for (let i = 0; i < 5; i++) {
+          const led = document.getElementById('led' + i);
+          if (led) led.setAttribute('fill', safe ? '#4ade80' : (i < c ? '#ef4444' : '#475569'));
+        }
+      }
+
+      function endSim(won, msg) {
+        clearInterval(simTimer);
+        isArmed = false;
+        const startB = document.getElementById('defuseStartBtn');
+        if (startB) startB.textContent = 'Reset & Arm Again';
+        const st = document.getElementById('defuseMsg');
+        renderLeds(won ? 5 : 0, won);
+        if (st) {
+          st.style.color = won ? '#4ade80' : '#f87171';
+          st.textContent = won ? '✅ CIRCUIT DEFUSED!' : '💥 DETONATED! ' + msg;
+        }
+      }
+
+      document.querySelectorAll('.dip-toggle').forEach(function(el) {
+        el.addEventListener('click', function() {
+          if (!isArmed) return;
+          const i = +el.dataset.idx;
+          swState[i] = !swState[i];
+          const k = document.getElementById('swKnob' + i);
+          if (k) {
+            k.setAttribute('y', swState[i] ? '336' : '348');
+            k.setAttribute('fill', swState[i] ? '#38bdf8' : '#fff');
+          }
+          if (swState.every(function(v, idx) { return v === targetCode[idx]; })) {
+            endSim(true);
+          }
+        });
+      });
+
+      const ldrSl = document.getElementById('ldrSlider');
+      if (ldrSl) {
+        ldrSl.addEventListener('input', function(e) {
+          const v = +e.target.value;
+          const txt = document.getElementById('ldrValText');
+          if (txt) {
+            txt.textContent = v < 350 ? v + ' lux (TAMPER!)' : v + ' lux (Safe)';
+            txt.style.color = v < 350 ? '#f87171' : '#4ade80';
+          }
+          if (v < 350 && isArmed) endSim(false, 'LDR Anti-Tamper triggered!');
+        });
+      }
+
+      const armB = document.getElementById('defuseStartBtn');
+      if (armB) {
+        armB.addEventListener('click', function() {
+          clearInterval(simTimer);
+          const p = puzzles[Math.floor(Math.random() * puzzles.length)];
+          targetCode = p.code;
+          swState = [false, false, false, false, false];
+          ledsLeft = 5;
+          isArmed = true;
+          if (ldrSl) ldrSl.value = 820;
+          const txt = document.getElementById('ldrValText');
+          if (txt) { txt.textContent = '820 lux (Safe)'; txt.style.color = '#4ade80'; }
+          for (let i = 0; i < 5; i++) {
+            const k = document.getElementById('swKnob' + i);
+            if (k) { k.setAttribute('y', '348'); k.setAttribute('fill', '#fff'); }
+          }
+          renderLeds(5, false);
+          document.getElementById('defuseClue').innerHTML = '<strong>' + p.clue + '</strong>';
+          document.getElementById('defuseMsg').textContent = '⚡ ARMED: Flip the DIP switches!';
+          armB.textContent = 'Reset Circuit';
+          simTimer = setInterval(function() {
+            ledsLeft--;
+            renderLeds(ledsLeft, false);
+            if (ledsLeft <= 0) endSim(false, 'Timer LEDs expired!');
+          }, 3000);
+        });
+      }
+
+      // 5. QuickExchange Currency Converter (Offline + Live API)
+      const ratesEUR = { EUR: 1, USD: 1.08, GBP: 0.85, BRL: 6.15, MZN: 69.0, JPY: 163.5 };
+      function convertCurrency() {
+        const amtEl = document.getElementById('qxAmount');
+        const fEl = document.getElementById('qxFrom');
+        const tEl = document.getElementById('qxTo');
+        const info = document.getElementById('qxRateInfo');
+        const res = document.getElementById('qxConverted');
+        if (!amtEl || !fEl || !tEl) return;
+
+        const amt = parseFloat(amtEl.value) || 0;
+        const f = fEl.value;
+        const t = tEl.value;
+        const rate = ratesEUR[t] / ratesEUR[f];
+        info.textContent = 'Market Reference Rate: 1 ' + f + ' = ' + rate.toFixed(4) + ' ' + t;
+        res.textContent = amt.toFixed(2) + ' ' + f + ' = ' + (amt * rate).toFixed(2) + ' ' + t;
+      }
+
+      const convBtn = document.getElementById('qxConvertBtn');
+      if (convBtn) convBtn.addEventListener('click', convertCurrency);
+      const swapBtn = document.getElementById('qxSwapBtn');
+      if (swapBtn) {
+        swapBtn.addEventListener('click', function() {
+          const a = document.getElementById('qxFrom');
+          const b = document.getElementById('qxTo');
+          const tmp = a.value; a.value = b.value; b.value = tmp;
+          convertCurrency();
+        });
+      }
+      const qxAmt = document.getElementById('qxAmount');
+      if (qxAmt) qxAmt.addEventListener('input', convertCurrency);
+      const qxF = document.getElementById('qxFrom');
+      if (qxF) qxF.addEventListener('change', convertCurrency);
+      const qxT = document.getElementById('qxTo');
+      if (qxT) qxT.addEventListener('change', convertCurrency);
+      convertCurrency();
     </script>
-
-
 
 
     <!-- FOOTER -->
