@@ -217,3 +217,94 @@ document.addEventListener('DOMContentLoaded', function () {
   if (qxT) qxT.addEventListener('change', convertCurrency);
   convertCurrency();
 });
+  // 6. Nicefile Interactive Simulator
+  const initialFiles = [
+    'invoice_2026.pdf', 'vacation_photo.jpg', 'main.py',
+    'presentation.pptx', 'podcast_ep1.mp3', 'logo_design.png', 'archive_backup.xyz'
+  ];
+  const extraFilesPool = [
+    'contract_v2.docx', 'screenshot.png', 'server.js',
+    'notes.txt', 'demo_video.mp4', 'data_export.csv', 'unknown.dat'
+  ];
+  const extMap = {
+    'Images/': ['.jpg', '.jpeg', '.png', '.gif'],
+    'Documents/': ['.pdf', '.docx', '.pptx', '.txt', '.csv'],
+    'Source_Code/': ['.py', '.js', '.html', '.css', '.ino'],
+    'Media/': ['.mp3', '.mp4', '.wav']
+  };
+
+  let nfUnsorted = initialFiles.slice();
+  let nfOrganized = {};
+
+  function getTargetFolder(filename) {
+    const dotIdx = filename.lastIndexOf('.');
+    const ext = dotIdx !== -1 ? filename.slice(dotIdx).toLowerCase() : '';
+    for (const folder in extMap) {
+      if (extMap[folder].includes(ext)) return folder;
+    }
+    return 'Others/';
+  }
+
+  function renderNicefile() {
+    const rootEl = document.getElementById('nfRootFiles');
+    const foldersEl = document.getElementById('nfSortedFolders');
+    if (!rootEl || !foldersEl) return;
+
+    rootEl.innerHTML = nfUnsorted.length
+      ? nfUnsorted.map(function (f) { return '<span class="nf-file">' + f + '</span>'; }).join('')
+      : '<span style="color:#4ade80;font-size:0.85rem;">✓ Root directory is completely clean!</span>';
+
+    const folderKeys = Object.keys(nfOrganized);
+    if (!folderKeys.length) {
+      foldersEl.innerHTML = '<span style="color:var(--muted);font-size:0.85rem;">Click <strong>Run nicefile.py</strong> to sort files by extension...</span>';
+    } else {
+      foldersEl.innerHTML = folderKeys.map(function (folder) {
+        const itemsHtml = nfOrganized[folder].map(function (f) { return '<span class="nf-file">' + f + '</span>'; }).join('');
+        return '<div class="nf-folder"><div class="nf-folder-name">📁 ' + folder + '</div><div class="nf-folder-items">' + itemsHtml + '</div></div>';
+      }).join('');
+    }
+  }
+
+  const nfRunBtn = document.getElementById('nfRunBtn');
+  if (nfRunBtn) {
+    nfRunBtn.addEventListener('click', function () {
+      const logEl = document.getElementById('nfLog');
+      if (!nfUnsorted.length) {
+        if (logEl) logEl.textContent = '$ python nicefile.py — Nothing to move. Add more files or reset.';
+        return;
+      }
+      const movedCount = nfUnsorted.length;
+      nfUnsorted.forEach(function (file) {
+        const dest = getTargetFolder(file);
+        if (!nfOrganized[dest]) nfOrganized[dest] = [];
+        nfOrganized[dest].push(file);
+      });
+      nfUnsorted = [];
+      renderNicefile();
+      if (logEl) logEl.textContent = '$ python nicefile.py — Success! Sorted ' + movedCount + ' file(s) using config.json rules.';
+    });
+  }
+
+  const nfAddBtn = document.getElementById('nfAddFileBtn');
+  if (nfAddBtn) {
+    nfAddBtn.addEventListener('click', function () {
+      const randomFile = extraFilesPool[Math.floor(Math.random() * extraFilesPool.length)];
+      nfUnsorted.push(randomFile);
+      renderNicefile();
+      const logEl = document.getElementById('nfLog');
+      if (logEl) logEl.textContent = '$ Added "' + randomFile + '" to root directory (' + nfUnsorted.length + ' waiting).';
+    });
+  }
+
+  const nfResetBtn = document.getElementById('nfResetBtn');
+  if (nfResetBtn) {
+    nfResetBtn.addEventListener('click', function () {
+      nfUnsorted = initialFiles.slice();
+      nfOrganized = {};
+      renderNicefile();
+      const logEl = document.getElementById('nfLog');
+      if (logEl) logEl.textContent = '$ python nicefile.py — Ready (' + nfUnsorted.length + ' files waiting in root directory)';
+    });
+  }
+
+  renderNicefile();
