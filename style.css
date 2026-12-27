@@ -680,51 +680,83 @@ footer a {
     grid-template-columns: 1fr;
   }
 }
-/* Draggable Profile Badge */
-.draggable-badge {
+/* VIP Ticket Draggable Component */
+.vip-ticket {
   position: fixed;
   top: 24px;
   right: 28px;
   z-index: 999;
-  width: 175px;
-  background: rgba(30, 41, 59, 0.92);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--accent);
+  width: 190px;
+  background: linear-gradient(155deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid rgba(56, 189, 248, 0.45);
   border-radius: 14px;
-  padding: 1.1rem 0.9rem 0.9rem;
-  text-align: center;
+  color: var(--text);
   cursor: grab;
   user-select: none;
   touch-action: none;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 15px rgba(56, 189, 248, 0.15);
-  transition: box-shadow 0.2s, border-color 0.2s;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 20px rgba(56, 189, 248, 0.15);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
 }
 
-.draggable-badge:active {
+.vip-ticket:active {
   cursor: grabbing;
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6), 0 0 22px rgba(56, 189, 248, 0.35);
+  transform: scale(1.03) rotate(-1deg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 28px rgba(56, 189, 248, 0.35);
 }
 
-.badge-pin {
-  width: 28px;
-  height: 6px;
-  background: #0f172a;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  margin: 0 auto 0.75rem;
+/* Brilho Holográfico (Holographic Sheen) */
+.ticket-holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 30%),
+    rgba(56, 189, 248, 0.28) 0%,
+    rgba(168, 85, 247, 0.16) 35%,
+    rgba(236, 72, 153, 0.08) 60%,
+    transparent 80%
+  );
+  mix-blend-mode: screen;
+  z-index: 2;
 }
 
-.badge-avatar-ring {
+.ticket-main {
+  padding: 0.9rem 0.9rem 0.65rem;
+  text-align: center;
   position: relative;
-  width: 82px;
-  height: 82px;
-  margin: 0 auto 0.65rem;
+  z-index: 1;
+}
+
+.ticket-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
+  letter-spacing: 0.06em;
+}
+
+.ticket-tag {
+  background: rgba(56, 189, 248, 0.15);
+  padding: 0.15rem 0.45rem;
+  border-radius: 4px;
+}
+
+.ticket-avatar-ring {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 0.6rem;
   border-radius: 50%;
   padding: 3px;
-  background: linear-gradient(135deg, var(--accent), #818cf8);
+  background: linear-gradient(135deg, #38bdf8, #a855f7, #ec4899);
 }
 
-.badge-avatar-ring img {
+.ticket-avatar-ring img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -735,43 +767,95 @@ footer a {
 
 .status-dot {
   position: absolute;
-  bottom: 4px;
-  right: 4px;
-  width: 14px;
-  height: 14px;
+  bottom: 3px;
+  right: 3px;
+  width: 13px;
+  height: 13px;
   background: #4ade80;
-  border: 2px solid #1e293b;
+  border: 2px solid #0f172a;
   border-radius: 50%;
 }
 
-.badge-info strong {
+.ticket-identity strong {
   display: block;
   font-size: 0.92rem;
-  color: var(--text);
-  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: #f8fafc;
 }
 
-.badge-info span {
+.ticket-identity span {
   display: block;
-  font-size: 0.75rem;
+  font-family: monospace;
+  font-size: 0.7rem;
   color: var(--accent);
   margin-top: 0.15rem;
 }
 
-.badge-info small {
-  display: inline-block;
-  margin-top: 0.45rem;
-  font-size: 0.68rem;
+/* Linha Picotada (Perforated Edge + Notches) */
+.ticket-perforation {
+  position: relative;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+}
+
+.dashed-line {
+  width: 100%;
+  border-top: 2px dashed rgba(148, 163, 184, 0.35);
+}
+
+.notch-left,
+.notch-right {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: var(--bg);
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.notch-left { left: -9px; }
+.notch-right { right: -9px; }
+
+/* Canhoto do Bilhete (Stub & Barcode) */
+.ticket-stub {
+  padding: 0.5rem 0.9rem 0.75rem;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.65);
+  position: relative;
+  z-index: 1;
+}
+
+.barcode {
+  height: 18px;
+  width: 85%;
+  margin: 0 auto 0.35rem;
+  opacity: 0.75;
+  background: repeating-linear-gradient(
+    90deg,
+    #cbd5e1 0px, #cbd5e1 2px,
+    transparent 2px, transparent 5px,
+    #cbd5e1 5px, #cbd5e1 6px,
+    transparent 6px, transparent 9px,
+    #cbd5e1 9px, #cbd5e1 12px,
+    transparent 12px, transparent 15px
+  );
+}
+
+.ticket-stub small {
+  font-family: monospace;
+  font-size: 0.65rem;
   color: var(--muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
 }
 
 @media (max-width: 768px) {
-  .draggable-badge {
+  .vip-ticket {
     position: relative;
     top: auto;
     right: auto;
     margin: 0 auto 1.5rem;
   }
 }
-
