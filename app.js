@@ -217,50 +217,6 @@ document.addEventListener('DOMContentLoaded', function () {
   if (qxT) qxT.addEventListener('change', convertCurrency);
   convertCurrency();
 
-  // VIP Ticket: Draggable + Holographic Sheen Effect
-  const badge = document.getElementById('profileBadge');
-  if (badge) {
-    let isDragging = false;
-    let startX = 0, startY = 0, initialLeft = 0, initialTop = 0;
-
-    // Efeito de brilho holográfico ao passar o rato
-    badge.addEventListener('pointermove', function (e) {
-      const rect = badge.getBoundingClientRect();
-      const xPct = ((e.clientX - rect.left) / rect.width) * 100;
-      const yPct = ((e.clientY - rect.top) / rect.height) * 100;
-      badge.style.setProperty('--mx', xPct + '%');
-      badge.style.setProperty('--my', yPct + '%');
-
-      if (!isDragging) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-      const maxX = window.innerWidth - badge.offsetWidth - 8;
-      const maxY = window.innerHeight - badge.offsetHeight - 8;
-      badge.style.left = Math.max(8, Math.min(maxX, initialLeft + dx)) + 'px';
-      badge.style.top = Math.max(8, Math.min(maxY, initialTop + dy)) + 'px';
-    });
-
-    badge.addEventListener('pointerdown', function (e) {
-      isDragging = true;
-      badge.setPointerCapture(e.pointerId);
-      const rect = badge.getBoundingClientRect();
-      badge.style.position = 'fixed';
-      badge.style.right = 'auto';
-      badge.style.margin = '0';
-      badge.style.left = rect.left + 'px';
-      badge.style.top = rect.top + 'px';
-      startX = e.clientX;
-      startY = e.clientY;
-      initialLeft = rect.left;
-      initialTop = rect.top;
-    });
-
-    badge.addEventListener('pointerup', function (e) {
-      isDragging = false;
-      badge.releasePointerCapture(e.pointerId);
-    });
-  }
-
   // 6. Nicefile Interactive Simulator
   const initialFiles = [
     'invoice_2026.pdf', 'vacation_photo.jpg', 'main.py',
