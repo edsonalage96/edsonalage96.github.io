@@ -255,8 +255,6 @@ document.addEventListener('DOMContentLoaded', function () {
       badge.releasePointerCapture(e.pointerId);
     });
   }
-
-});
   // 6. Nicefile Interactive Simulator
   const initialFiles = [
     'invoice_2026.pdf', 'vacation_photo.jpg', 'main.py',
@@ -346,5 +344,5 @@ document.addEventListener('DOMContentLoaded', function () {
       if (logEl) logEl.textContent = '$ python nicefile.py — Ready (' + nfUnsorted.length + ' files waiting in root directory)';
     });
   }
-
   renderNicefile();
+});
