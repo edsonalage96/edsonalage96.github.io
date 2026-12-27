@@ -8,21 +8,42 @@
 
 </head>
 <body>
-  <div class="container">
-    <!-- DRAGGABLE PROFILE BADGE -->
-    <div class="draggable-badge" id="profileBadge" title="Drag me around!">
-      <div class="badge-lanyard"></div>
-      <div class="badge-pin"></div>
-      <div class="badge-avatar-ring">
-        <img src="profile.jpg" onerror="this.src='https://githubusercontent.com'" alt="Edson Fernando Alage" draggable="false" />
-        <span class="status-dot" title="Available for work"></span>
+    <!-- VIP TICKET / DRAGGABLE PASS -->
+    <div class="vip-ticket" id="profileBadge" title="Drag VIP Pass around!">
+      <div class="ticket-holo" id="ticketHolo"></div>
+      
+      <!-- Parte Superior do Passe -->
+      <div class="ticket-main">
+        <div class="ticket-top-bar">
+          <span class="ticket-tag">★ VIP ACCESS</span>
+          <span class="ticket-year">2026</span>
+        </div>
+
+        <div class="ticket-avatar-ring">
+          <img src="profile.jpg" onerror="this.src='https://githubusercontent.com'" alt="Edson Fernando Alage" draggable="false" />
+          <span class="status-dot" title="Available for Work"></span>
+        </div>
+
+        
+          <strong>EDSON ALAGE</strong>
+          <span>SWE • AI & WEB DEV</span>
+        </div>
       </div>
-      <div class="badge-info">
-        <strong>Edson Alage</strong>
-        <span>Eng. Informática • UC</span>
-        <small>⠿ Drag badge</small>
+
+      <!-- Linha Picotada (Perforated Edge) -->
+      <div class="ticket-perforation">
+        <span class="notch-left"></span>
+        <span class="dashed-line"></span>
+        <span class="notch-right"></span>
+      </div>
+
+      <!-- Canhoto Inferior do Bilhete (Stub) -->
+      <div class="ticket-stub">
+        <div class="barcode"></div>
+        <small>ID #UC-96 • DRAG ME</small>
       </div>
     </div>
+
 
     
     <!-- HERO / INTRODUCTION -->
