@@ -593,7 +593,7 @@ h2 {
   margin-bottom: 1rem;
 }
 
-/* Education */
+
 /* Education */
 .edu-box {
   background: var(--card);
@@ -605,19 +605,19 @@ h2 {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
   gap: 0.5rem;
 }
 
-.edu-box h3 {
-  font-size: 1.1rem;
+.edu-box > div,
+.edu-box h3,
+.edu-box p,
+.edu-box span {
+  width: 100%;
+  text-align: center;
 }
 
-.edu-box span {
-  color: var(--accent);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
 
 /* Contact Form */
 .contact-form {
