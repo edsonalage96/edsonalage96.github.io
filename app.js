@@ -216,6 +216,46 @@ document.addEventListener('DOMContentLoaded', function () {
   const qxT = document.getElementById('qxTo');
   if (qxT) qxT.addEventListener('change', convertCurrency);
   convertCurrency();
+
+    // Draggable Profile Badge (Mouse + Touch support)
+  const badge = document.getElementById('profileBadge');
+  if (badge) {
+    let isDragging = false;
+    let startX = 0, startY = 0, initialLeft = 0, initialTop = 0;
+
+    badge.addEventListener('pointerdown', function (e) {
+      isDragging = true;
+      badge.setPointerCapture(e.pointerId);
+      const rect = badge.getBoundingClientRect();
+      badge.style.position = 'fixed';
+      badge.style.right = 'auto';
+      badge.style.margin = '0';
+      badge.style.left = rect.left + 'px';
+      badge.style.top = rect.top + 'px';
+      startX = e.clientX;
+      startY = e.clientY;
+      initialLeft = rect.left;
+      initialTop = rect.top;
+    });
+
+    badge.addEventListener('pointermove', function (e) {
+      if (!isDragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      const maxX = window.innerWidth - badge.offsetWidth - 8;
+      const maxY = window.innerHeight - badge.offsetHeight - 8;
+      const nextX = Math.max(8, Math.min(maxX, initialLeft + dx));
+      const nextY = Math.max(8, Math.min(maxY, initialTop + dy));
+      badge.style.left = nextX + 'px';
+      badge.style.top = nextY + 'px';
+    });
+
+    badge.addEventListener('pointerup', function (e) {
+      isDragging = false;
+      badge.releasePointerCapture(e.pointerId);
+    });
+  }
+
 });
   // 6. Nicefile Interactive Simulator
   const initialFiles = [
